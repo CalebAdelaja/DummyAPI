@@ -29,11 +29,9 @@ updateThemeIcon();
 const carts = JSON.parse(localStorage.getItem("cart")) || [];
 function displayCart() {
     cartContainer.innerHTML = "";
-    function getCartCount() {
-        const cartCount = carts;
-        return cartCount.reduce((acc, curr) => acc + curr.quantity, 0);
-    }           
-    cartCount.innerHTML = getCartCount();
+    const itemCount = carts.reduce((acc, curr) => acc + curr.quantity, 0);
+    cartCount.textContent = itemCount;
+    cartCount.style.display = itemCount > 0 ? 'flex' : 'none';
     if(carts.length === 0) {
         cartContainer.innerHTML = `
             <div class="empty-cart">
@@ -41,7 +39,6 @@ function displayCart() {
                 <p>Add some products first.</p>
             </div>
         `;
-        cartCount.style.display = 'none'
         totalPrice.innerHTML = `<h3> Total Price: - </h3>`;
         
         return;
