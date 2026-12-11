@@ -37,10 +37,3 @@ function updateCartCount() {
     cartCount.textContent = currentCart.reduce((acc, curr) => acc + curr.quantity, 0)
 }
 
-async function homeProducts() {
-    try {
-        
-    } catch (error) {
-        
-    }
-}

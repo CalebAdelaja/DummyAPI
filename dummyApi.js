@@ -45,7 +45,7 @@ async function fetchProducts() {
         loadingText.classList.add('show')
         footer.style.display = 'none'
         let response = await fetch('https://dummyjson.com/products')
-        console.log(response)
+        // console.log(response)
         if(!response.ok) {
             throw new Error("Fail to load product")
         }else {
@@ -54,7 +54,7 @@ async function fetchProducts() {
             footer.style.display = 'block'
         }
         let productData = await response.json();
-        // console.log(productData)
+        console.log(productData)
         products = productData.products;
         resultsCount.textContent = `${products.length} products`;
         // console.log(typeof products)
@@ -92,12 +92,12 @@ async function fetchProducts() {
                         // console.log(item.id)
                         return item.id === productId;
                     });
-                    // console.log(selectedProduct)
+                    console.log(selectedProduct)
                     const newProduct = {
                         ...selectedProduct,
                         quantity: 1
                     };
-                    // console.log(newProduct);
+                    console.log(newProduct);
                     const productExist = cart.find((item) => {
                         // console.log(item)
                         // console.log(item.id)
@@ -145,7 +145,7 @@ async function fetchProducts() {
 }
 
 function updateCartCount() {
-    const totalItems = cart.reduce((acc, curr) => acc + curr.quantity,0);
+    const totalItems = cart.reduce((acc, curr) => acc + curr.quantity, 0);
 
     cartCount.textContent = totalItems;
     if(totalItems > 0){
